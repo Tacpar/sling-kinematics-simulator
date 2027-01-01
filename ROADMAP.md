@@ -2,6 +2,18 @@
 
 > **DRAFT for discussion.** Nothing in this file is decided or scheduled, and no version is tagged. The grouping below is a proposal. The owner can drop, reorder, or replace any of it.
 
+## Work tracking
+
+Added when this repository adopted Tacpar Standards 1.1.0. The core rules in [AGENTS.md](AGENTS.md#core-rules) define how planned and completed work is tracked. Completed work is recorded in [COMPLETED.md](COMPLETED.md).
+
+### Active
+
+No active work.
+
+### Proposed
+
+The existing sections of this roadmap are the proposed plan. They remain a draft for discussion. Listing an item there does not authorize starting it.
+
 Inferred from `README.md` and `sling_simulator.py`. The README calls the project a sling kinematics simulator with an abstracted physics engine and a Tkinter GUI. The script simulates a point mass on a cord of fixed length, in the plane, through windup, a power stroke, and a short opening, then a straight coast at constant velocity. The window reports four speeds and distances, draws the paths, and can export CSV. The repository does not say who those numbers are for, or what agreement would count as enough.
 
 ## Current state
