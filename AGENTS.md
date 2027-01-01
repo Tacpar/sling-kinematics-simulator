@@ -10,6 +10,7 @@ The sections below are in reading order. This list is the order to jump in.
 | --- | --- |
 | [Run](#run) | The command that opens the window, and the libraries it needs. There is no build. |
 | [Branches, commits, and pull requests](#branches-commits-and-pull-requests) | Never commit, push, force-push, or merge to `main`. Branch prefixes, commit form, and what a pull request contains. |
+| [Core rules](#core-rules) | Tacpar Standards 1.1.0 core rules, task-scoped context, and approval by risk. |
 | [Where the code lives](#where-the-code-lives) | The phase machine, the integrator, the units, and the numbers the window reports. |
 | [Testing](#testing) | No tests exist. The convention to use once they do, and the oracles already in the model. |
 | [Purpose](#purpose) | What the program calculates, and which numbers a change has to call out. |
@@ -19,6 +20,37 @@ The sections below are in reading order. This list is the order to jump in.
 | [Scope](#scope) | What a small fix does not restructure. |
 
 > **Never commit, push, force-push, or merge to `main`.** This repository's default branch is `main`. The same rule applies if the default branch is named something else, including `master`. All work happens on a branch and lands through a pull request that a human reviews and merges. Open the pull request and stop. Do not merge it, and do not push the result onto `main`.
+
+## Core rules
+
+Adopted from [Tacpar Standards 1.1.0](https://github.com/Tacpar/tacpar-standards/blob/main/AGENTS.md) (tacpar-standards `main` at `3eaf67f`). These rules apply to every task in this repository.
+
+1. **Use pull requests for changes to an established repository.** Agents do not commit, push, or force-push directly to its default branch. Agents do not approve or merge pull requests. An agent may make the initial commit directly to the default branch of a new, empty repository.
+2. **Report verification accurately.** State what was checked, the result, and what was not checked.
+3. **Control scope.** Ask before expanding scope. Directly related changes needed to complete the agreed work are allowed; list them in the pull request.
+4. **Separate facts from assumptions.** Cite sources. Mark anything unconfirmed.
+5. **Do not bypass checks or approvals.** This includes weakening or removing a check to obtain a pass.
+6. **One authoritative source per rule.** Define each rule in one document only. Other documents may link to it, but must not restate it in a way that can drift or conflict. If instructions conflict, stop and report the conflict. Resolve it by correcting the authoritative source and removing or correcting the duplicate.
+7. **Separate instructions from knowledge.** Instructions define actions. Knowledge records reusable facts, principles, relationships, and constraints. Abstract reusable knowledge from task instructions where possible, and keep it independent of a particular task, implementation, environment, or configuration. Preserve the context and conditions required for the knowledge to remain valid. Instructions should reference applicable knowledge rather than duplicate it or embed it as an unexplained assumption.
+8. **Make scope explicit when it is narrower.** An assumption embedded in an instruction or knowledge layer inherits the scope of that containing layer. It does not need a separate scope declaration when it is valid throughout that scope or has a broader scope. If its validity is narrower, state the narrower scope and do not apply the assumption outside it without validation.
+9. **Record out-of-scope changes in the roadmap.** When a need or desire for a change becomes apparent during a sprint, and the change is outside the agreed sprint scope, do not implement it as part of that sprint. If the discovery does not block the agreed work, add the suggested change to ROADMAP.md for later consideration and continue the sprint. If the discovery blocks progress on the agreed work, stop the sprint. Return its unfinished work to ROADMAP.md and record the blocking issue as a dependency that must be resolved before the work can resume. Do not continue the sprint or expand its scope unless the scope is explicitly revised and approved.
+10. **Track planned and completed work separately.** Every repository that adopts these standards must contain ROADMAP.md and COMPLETED.md. Before implementation begins, record the approved task under Active in ROADMAP.md in the working branch or planning pull request; a Proposed entry is not authorization to start work. The roadmap entry must define the approved scope and acceptance criteria clearly enough to guide implementation and closeout. Choose whether planning and implementation use one pull request or separate pull requests by applying the risk-based decision in the [change protocol](https://github.com/Tacpar/tacpar-standards/blob/main/policies/change-protocol.md). When they use separate pull requests, merge the planning pull request that records the approved Active task before implementation begins. Keep the task Active until all required implementation work is accepted into main. In the pull request that completes the work, remove the Active entry and append a completion record to COMPLETED.md. The completion record must describe the work accepted and the verification performed, including material limits. The roadmap removal and completion record become effective when that pull request is merged. The completion log is append-only: never edit or delete an existing record. If work is divided across multiple implementation pull requests, keep the roadmap entry Active until the final required pull request; only that pull request closes the roadmap item and appends its completion record. If a sprint stops because of a blocking dependency or is abandoned, do not record it as completed; return unfinished work to Proposed and record the dependency or reason. If completed work needs to be revisited, add a new roadmap entry that links to the original completion record and classify it as a regression when the accepted result no longer meets its original requirements, or as a scope change when the requirements or intended behavior have changed or expanded. This rule applies prospectively; work already in progress when the rule is adopted must be recorded under Active with a note that it predates the rule.
+11. **Set pull request boundaries by risk.** Choose whether related changes belong in one pull request or separate pull requests based on the risk of reviewing and accepting them together, compared with the cost and risk of additional review cycles. Follow the [change protocol](https://github.com/Tacpar/tacpar-standards/blob/main/policies/change-protocol.md) for this decision. Do not split work to avoid approval requirements or combine unrelated work only to reduce the number of reviews.
+
+### Task-scoped context
+
+Apply the [task-scoped context policy](https://github.com/Tacpar/tacpar-standards/blob/main/policies/task-scoped-context.md) to select the instructions, knowledge, and task data needed for each task.
+
+### Approval by risk
+
+Agent reviews do not count as human approvals.
+
+| Risk | Applies to | Approvals |
+| --- | --- | --- |
+| Normal | Everything not listed below | One human other than the author |
+| High | Safety or physical hardware behavior; money or contracts; changes to standards or project agent rules; hard-to-reverse actions such as external releases, deletion, or publication | At least two humans other than the author. If the repository has only one human maintainer, that maintainer may provide the sole human approval. |
+
+When unsure, treat the change as high-risk. Approval must come before the action, not after. The solo-maintainer exception applies only when no second human maintainer is available; it does not apply merely because obtaining a second approval is inconvenient. The maintainer must explicitly approve the defined scope before implementation. Agent reviews do not replace human approval. Where repository settings cannot enforce the required count, the person merging must check it.
 
 ## Purpose
 
@@ -45,6 +77,7 @@ The model is open-loop and deterministic. Post-release acceleration is zero. The
 | `CHANGELOG.md` | Keep a Changelog record |
 | `AGENTS.md` | This guide |
 | `ROADMAP.md` | Draft roadmap for discussion |
+| `COMPLETED.md` | Append-only record of roadmap work accepted into `main` |
 
 There is no package, `pyproject.toml`, dependency file, test suite, linter, type checker, CI workflow, or `__version__`. Do not add a version constant in `sling_simulator.py`. The version lives in `VERSION`.
 
